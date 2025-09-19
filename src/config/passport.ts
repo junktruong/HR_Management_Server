@@ -18,8 +18,8 @@ class PassportConfig {
         passport.use(
             new GoogleStrategy(
                 {
-                    clientID: "505404240106-iq0kbjto829t8h3uj8p6lui8akn51t39.apps.googleusercontent.com",
-                    clientSecret: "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",
+                    clientID: "",
+                    clientSecret: "",
                     callbackURL: "/auth/google/callback",
                     scope: [
                         'https://www.googleapis.com/auth/userinfo.profile',
