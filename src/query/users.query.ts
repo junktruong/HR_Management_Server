@@ -1,14 +1,17 @@
 import BaseQuery from "@/base/base.query";
 import { db } from "@/databases/db";
-import { CreateUserDto, CreateUserDtoGoogleAuth } from "@/dtos/users.dto";
+import { CreateUserDto, UpdateUserDto } from "@/dtos/users.dto";
+import { RoleUpdateData } from "@/interfaces/role.interface";
 import { User } from "@/interfaces/users.interface";
 import { hash } from "bcrypt";
 import { Filter } from "mongodb";
 
-class UserQuery extends BaseQuery<User, CreateUserDto> {
+class UserQuery extends BaseQuery<User, CreateUserDto, UpdateUserDto> {
+
     protected collectionName: string = 'users';
     protected attributeBase: string = 'email';
     protected listAttribute: string[] = ['email', 'password'];
+    protected listFieldFilter: string[] = ['name', 'email'];
 
 
     public findByGoogleId = async (googleId: string) => {
@@ -19,12 +22,6 @@ class UserQuery extends BaseQuery<User, CreateUserDto> {
         return findData;
     }
 
-    public saveUserGoogleAuth = async (createData: CreateUserDtoGoogleAuth): Promise<any> => {
-
-        const saveData = await db.collection<any>(this.collectionName).insertOne(createData);
-
-        return saveData;
-    }
 }
 
 
